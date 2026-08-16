@@ -7,6 +7,7 @@
 // @match        https://danbooru.donmai.us/posts?*
 // @grant        none
 // @run-at       document-idle
+// @license      MIT
 // ==/UserScript==
 
 (function() {
