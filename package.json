@@ -1,0 +1,17 @@
+{
+  "name": "danbooru-prompt-extractor",
+  "version": "1.0.7",
+  "description": "Danbooru图片标签提取器 - 支持移动端Via浏览器",
+  "main": "danboori_extractor.js",
+  "keywords": [
+    "userscript",
+    "danbooru",
+    "tampermonkey",
+    "greasemonkey",
+    "via-browser",
+    "tags",
+    "prompt",
+    "extractor"
+  ],
+  "license": "MIT"
+}
