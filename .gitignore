@@ -1,0 +1,10 @@
+# Backup files
+*.bak.js
+*backup*.js
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
