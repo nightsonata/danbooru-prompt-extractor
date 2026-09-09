@@ -8,8 +8,9 @@
 - 📋 一键复制单个标签或全部标签
 - 🎨 移动端友好的浮动面板，可拖拽位置
 - 🗑️ 删除模式：一键进入删除模式，点击标签后的 × 删除指定标签
-- 🧹 预设过滤：一键删除马赛克/审查相关标签（mosaic、censored、blur 等）
+- 🧹 预设过滤：按规则一键删除审查/乱码类标签（NAI / Anima / 自定义三套规则）
 - 🔍 搜索高亮：输入关键词实时搜索标签，自动高亮定位
+- ⚙️ 设置面板：自定义悬浮球图标（支持 GIF 动图）、切换/编辑过滤规则
 - 📱 支持 Android Via 浏览器及任何用户脚本管理器
 
 ## 安装
@@ -49,20 +50,35 @@ https://raw.githubusercontent.com/YOUR_USERNAME/danbooru-prompt-extractor/main/d
 | 按钮 | 功能 |
 |------|------|
 | 🔍 | 搜索标签并高亮定位 |
-| 🧹 | 一键过滤马赛克/审查标签 |
+| 🧹 | 按当前规则过滤标签 |
 | 🗑️ | 进入删除模式（标签后出现 ×） |
 | ✓ | 确认删除并退出删除模式 |
+| ⚙️ | 打开设置（图标库 + 过滤规则） |
+| ✕ | 关闭面板（面板可能挡住悬浮球时用） |
 | 🔄 | 刷新标签数据 |
 
-### 关键词过滤
+### ⚙️ 设置面板
 
-内置预设过滤词表（点击 🧹 一键删除）：
+**图标更换**
+- 点 ➕ 从相册/文件添加图片，自动压缩为 96×96 圆形图标
+- GIF 动图原样保留动画（上限 3MB）
+- 点缩略图切换悬浮球图标，点 × 删除，点 🏷 恢复默认
+- 图标存储在 localStorage，刷新页面不丢失
 
-- 马赛克：`mosaic`、`mosaic_censoring`、`pixelated`、`pixelation`
-- 审查：`censored`、`censor`、`censoring`、`bar_censor`、`patchwork_censor`、`spotlight_censor`
-- 遮挡：`black_bar`、`blur`、`blurred`、`covering`、`pubic_hair`
+**过滤规则**
+- **NAI**（默认）：过滤马赛克/审查类，保留 `pubic_hair`
+- **Anima**：NAI 基础上额外过滤 `commentary*`、`*commentary`、`translated*`、`speech_bubble`、`text*` 等易致文字乱码的词
+- **自定义**：可自由增删过滤词（初始复制 Anima 词表）
+- 切换规则后点 🧹 生效
 
-如需添加自定义过滤词，可修改脚本开头 `FILTER_WORDS` 数组。
+**通配符语法**（自定义词表同样支持）
+
+| 写法 | 匹配方式 | 示例 |
+|------|---------|------|
+| `mosaic` | 精确匹配 | 只删 `mosaic` |
+| `commentary*` | 前缀匹配 | `commentary`、`commentary_request` |
+| `*commentary` | 后缀匹配 | `korean_commentary`、`chinese_commentary` |
+| `text*` | 前缀匹配 | `text`、`text_only`（不会误伤 `context`） |
 
 ## 技术栈
 
@@ -72,6 +88,8 @@ https://raw.githubusercontent.com/YOUR_USERNAME/danbooru-prompt-extractor/main/d
 
 ## 版本历史
 
+- v1.1.1 - 过滤支持通配符（`commentary*` 前缀 / `*commentary` 后缀，可匹配 korean_commentary 等组合词）
+- v1.1.0 - ⚙️设置面板：自选图标(GIF动图支持) + 过滤规则(NAI/Anima/自定义)，修复 pubic_hair 误过滤
 - v1.0.8 - 新增删除模式、预设过滤、搜索高亮
 - v1.0.7 - 修复拖动漂移问题，面板可滚动
 - v1.0.6 - 双事件锁，面板方向自适应
